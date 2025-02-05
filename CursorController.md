@@ -71,4 +71,28 @@ public class MyScreen extends Screen {
         super.close();
     }
 }
-``
+```
+
+# Take Complete Control of the Adaptive Behavior
+
+By using only `overrideCursor` with the same `index` throughout your whole mod and never removing the override, you can almost completely override the default adaptive behavior of the cursor. 
+
+> **USE WITH CAUTION**: This makes the element-based system obsolete.
+> 
+> Completely overriding Minecraft Cursor's sytem may also not be the best for mods that also depend on Minecraft Cursor if **mod compatibility** is a concern.
+
+## Create a `CursorController` Utility or Wrapper class for Cursor Management
+
+```java
+public CursorControllerUtil {
+    public static setCursor(CursorType cursorType) {
+        // 1 is just an arbitrary number
+        CursorController.getInstance().overrideCursor(cursorType, 1);
+    }
+}
+```
+With this, you've effectively overriden most of Minecraft Cursor's cursor type specifications. Manage the cursor type yourself—build an event-based system, reinvent the wheel and use another registry-based approach, make it adaptive in whatever way your mod requires. Minecraft Cursor now only abstracts the internal logic of creating and setting cursors.
+
+This approach does not override Minecraft Cursor's:
+- Default fallback system.
+- Cursor overrides with a higher index.
