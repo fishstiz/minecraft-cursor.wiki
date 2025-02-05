@@ -9,7 +9,7 @@
 
 ### [CursorProvider Interface][cursor-provider]  
 
-### [CursorController Instance][cursor-provider]
+### [CursorController Instance][cursor-controller]
 
 [home]: https://github.com/fishstiz/minecraft-cursor/wiki
 
