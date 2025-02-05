@@ -1,0 +1,1 @@
+Minecraft Cursor API JavaDocs: https://minecraft-cursor.bitbucket.io
