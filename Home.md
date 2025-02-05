@@ -14,3 +14,5 @@ The **Minecraft Cursor** mod provides an API for developers to:
 - **Use an interface-based approach** as an alternative to element registration, allowing elements to implement a `getCursorType()` method to declare their cursor type without manual registration.  
 - **Directly change the cursor**, bypassing the element-based system, for full control when the element hierarchy is too complex or unnecessary.  
 
+View API JavaDocs: https://minecraft-cursor.bitbucket.io
+
