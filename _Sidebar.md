@@ -3,9 +3,9 @@
 ### [Getting started][getting-started]
 
 ### [Initialization][init]  
-#### &ensp;[Setup][setup]  
-#### &ensp;[Create Custom Cursor Types][cursor-types]  
-#### &ensp;[Element Registration][element-registration]  
+### &ensp;[Setup][setup]  
+### &ensp;[Create Custom Cursor Types][cursor-types]  
+### &ensp;[Element Registration][element-registration]  
 
 ### [CursorProvider Interface][cursor-provider]  
 
