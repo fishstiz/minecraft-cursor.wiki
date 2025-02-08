@@ -1,124 +1,122 @@
-Create custom cursor types and register your elements using the <code>MinecraftCursorInitializer</code> interface.
+Register cursor types and elements using the <code>MinecraftCursorInitializer</code> interface.
 
-# Setup
-Create your API Implementation class and implement `MinecraftCursorInitializer` which is initialized in the client environment.
+> **Note**: Minecraft Cursor **does not** have to be a required dependency for `MinecraftCursorInitializer`. The class will only be loaded when it needs to.
+
+## Setup
+Create your initializer class and implement `MinecraftCursorInitializer`. This is the entrypoint for Minecraft Cursor.
 
 ```java
-public class MinecraftCursorApiImpl implements MinecraftCursorInitializer {
+public class MyMinecraftCursorInitializer implements MinecraftCursorInitializer {
     @Override
-    public void init(CursorTypeFactory cursorTypeFactory, CursorTypeRegistrar cursorTypeRegistrar) {
+    public void init(CursorTypeRegistrar cursorRegistrar, ElementRegistrar elementRegistrar) {
+        // The CursorTypeRegistrar and ElementRegistrar instances are injected here for registration.
+        // This method is invoked on client initialization of Minecraft Cursor.
     }
 }
 ```
 
-Add the entrypoint in `minecraft-cursor`
-
-`fabric.mod.json`:
+Add the entrypoint in `fabric.mod.json` with the `minecraft-cursor` key.
 ```json
 "entrypoints": {
-  "minecraft-cursor": ["com.example.modid.MinecraftCursorApiImpl"]
+  "minecraft-cursor": ["com.example.modid.MyMinecraftCursorInitializer"]
 }
 ```
 
-`MinecraftCursorInitializer#init()` will be invoked on Minecraft Cursor client initialization.
+## `CursorType` Registration
+After [creating your cursor types](https://github.com/fishstiz/minecraft-cursor/wiki/Create-Cursor-Types), you must register them here using `CursorTypeRegistrar#register(CursorType...)` so the assets can be retrieved on resource reloads.
 
-# Create Custom Cursor Types
-Follow the Resource Pack Support section in [`README.md`](https://github.com/fishstiz/minecraft-cursor/blob/master/README.md) for more info on the asset creation of your custom cursor.  
+> **Note**: You should only register your custom cursor type within `MinecraftCursorInitializer#init(CursorTypeRegistrar, ElementRegistrar)` to ensure that your custom cursor type's assets will be loaded on the initial resource load of Minecraft.
 
-Once you have prepared the custom cursor's assets, use `CursorTypeFactory#of(key)` to initialize the custom cursor type.
-
-> **Note**: You should only initialize your custom cursor type within `MinecraftCursorInitializer#init(cursorTypeFactory, cursorTypeRegistrar)` to ensure that your custom cursor type will be loaded on the initial resource load of Minecraft.
-
-## Example usage of `CursorTypeFactory#of(key)`
+## Example usage of `CursorTypeRegistrar#register`
 ```java
-public class MinecraftCursorApiImpl implements MinecraftCursorInitializer {
+public class MyMinecraftCursorInitializer implements MinecraftCursorInitializer {
+    static final CursorType STATIC_CURSOR_TYPE = CursorType.of("static-cursor-type");
+
     @Override
-    public void init(CursorTypeFactory cursorTypeFactory, CursorTypeRegistrar cursorTypeRegistrar) {
-        CursorType customCursorType = cursorTypeFactory.of("custom-cursor");
+    public void init(CursorTypeRegistrar cursorRegistrar, ElementRegistrar elementRegistrar) {
+        // Register STATIC_CURSOR_TYPE
+        cursorRegistrar.register(STATIC_CURSOR_TYPE)
+
+        // Creating a CursorType inline
+        CursorType customCursor = CursorType.of("custom-cursor");
+        // Register customCursor
+        cursorRegistrar.register(customCursor);
+
+        // Create and register a cursor type inline at the same time
+        CursorType myCursor = cursorRegistrar.register("my-cursor");
+
+        // Registering multiple cursor types
+        cursorRegistrar.register(STATIC_CURSOR_TYPE, customCursor, myCursor);
+
+        // Registering cursor types from a CursorType enum
+        cursorRegistrar.register(CustomCursorEnum.values());
+    }
+
+    // Example implementation of CursorType on an enum
+    enum CustomCursorEnum implements CursorType {
+        CROSSHAIR("crosshair"),
+        NOT_ALLOWED("not-allowed");
+
+        private final String key;
+
+        CustomCursorEnum(String key) {
+            this.key = key;
+        }
+
+        @Override
+        public String getKey() {
+            return this.key;
+        }
     }
 }
 ```
 
-## The `CursorType#key` property
-The key serves as the cursor type's identifier.
-
-- This should be the filename of the cursor type.
-    ```
-    assets/
-    └── minecraft-cursor/
-        └── textures/
-            └── cursors/
-                └── <key>.png
-    ```
-- This is the key for custom settings in `cursors.json`.
-    ```json
-    {
-      "settings": {
-        "<key>": {
-          "xhot": 3,
-          "yhot": 6
-        }
-      }
-    }
-    ```
-- Add the translation entry for your cursor type:
-    ```json
-    {
-      "minecraft-cursor.options.cursor-type.<key>": "Custom"
-    }
-    ```
-
-# `Element` Registration
-Once you have initialized your cursor types, you can register your elements with a cursor type function which determines the cursor type to be applied when the mouse is over the registered element. 
+## `Element` Registration
+Using `ElementRegistrar#register(Element, CursorTypeFunction)`, register elements with a function that determines the cursor type to be applied when the the mouse is on it, meaning `Element#isMouseOver(mouseX, mouseY)` returns `true`.
 
 > **Note**: The element must be an instance of `net.minecraft.gui.Element`. It must either be the current screen itself or be accessible from the current screen or from its parent element using the `ParentElement#children()` method. 
 >
 > Any container or nested container must be an instance of `net.minecraft.gui.ParentElement` and accessible via the `ParentElement#children()` method. This accessibility must be maintained through the entire element hierarchy, starting from the current screen down to the deepest nested parent element.  
 
-## Register with a Class Reference
-For most cases, registering elements directly using their class is the simplest approach.
+### Register with a Class Reference
 ```java
-public class MinecraftCursorApiImpl implements MinecraftCursorInitializer {
+public class MyMinecraftCursorInitializer implements MinecraftCursorInitializer {
     @Override
-    public void init(CursorTypeFactory cursorTypeFactory, CursorTypeRegistrar cursorTypeRegistrar) {
-        CursorType customCursorType = cursorTypeFactory.of("custom-cursor");
-
+    public void init(CursorTypeRegistrar cursorRegistrar, ElementRegistrar elementRegistrar) {
         // Register MyButton with the built-in pointer cursor type
-        cursorTypeRegistrar.register(MyButton.class, (myButton, mouseX, mouseY) -> CursorType.POINTER);
+        elementRegistrar.register(MyButton.class, (myButton, mouseX, mouseY) -> CursorType.POINTER);
 
-        // You can use the built-in static methods of CursorTypeRegistrar when no additional logic is needed
-        cursorTypeRegistrar.register(MyOtherButton.class, CursorTypeRegistrar::elementToPointer);
+        // You can use the built-in static methods of ElementRegistrar when no additional logic is needed
+        elementRegistrar.register(MyOtherButton.class, ElementRegistrar::elementToPointer);
 
-        // Register MyCustomElement with the custom cursor type
-        cursorTypeRegistrar.register(MyCustomElement.class, (myCustomElement, mouseX, mouseY) -> customCursorType);
+        // Register MyCustomElement with a custom cursor type
+        CursorType customCursor = cursorRegistrar.register("custom-cursor");
+        elementRegistrar.register(MyCustomElement.class, (myCustomElement, mouseX, mouseY) -> customCursor);
     }
 }
 ```
-## Register with a Fully Qualified Class Name (FQCN)
+### Register with a Fully Qualified Class Name (FQCN)
 If you cannot access a class directly, you can register it using its fully qualified class name (FQCN)
 
 > **Note**: Use the intermediary mappings when registering a native Minecraft `Element`.
 ```java
-public class MinecraftCursorApiImpl implements MinecraftCursorInitializer {
+public class MyMinecraftCursorInitializer implements MinecraftCursorInitializer {
     @Override
-    public void init(CursorTypeFactory cursorTypeFactory, CursorTypeRegistrar cursorTypeRegistrar) {
-        // ...
-
-        // Register PressableWidget with the built-in pointer cursor type using its fully qualified class name
-        cursorTypeRegistrar.register("net.minecraft.class_4264", (pressableWidget, mouseX, mouseY) -> CursorType.POINTER);
+    public void init(CursorTypeRegistrar cursorRegistrar, ElementRegistrar elementRegistrar) {
+        // Register PressableWidget using its fully qualified class name with the built-in pointer cursor type 
+        elementRegistrar.register("net.minecraft.class_4264", (pressableWidget, mouseX, mouseY) -> CursorType.POINTER);
     }
 }
 ```
 
-## Register with a `CursorHandler`
-Mostly used for when the cursor type computing logic gets too large or complex, or you simply want to it to be in a separate class file.
+### Register with a `CursorHandler`
+`CursorHandler` is an interface used when the cursor type computing logic gets too large or complex, or you simply want to it to be in a separate class file.
 ```java
-public class MinecraftCursorApiImpl implements MinecraftCursorInitializer {
+public class MyMinecraftCursorInitializer implements MinecraftCursorInitializer {
     @Override
-    public void init(CursorTypeFactory cursorTypeFactory, CursorTypeRegistrar cursorTypeRegistrar) {
-        // ...
-
-        cursorTypeRegistrar.register(new CursorHandler<MyButton>() {
+    public void init(CursorTypeRegistrar cursorRegistrar, ElementRegistrar elementRegistrar) {
+        // inline CursorHandler
+        elementRegistrar.register(new CursorHandler<MyButton>() {
             @Override
             public CursorType getCursorType(MyButton myButton, double mouseX, double mouseY) {
                 return CursorType.POINTER;
@@ -127,24 +125,24 @@ public class MinecraftCursorApiImpl implements MinecraftCursorInitializer {
     }
 }
 ```
-### In a separate class
-`MyElementCursorHandler`:
+#### In a separate class
+Implement CursorHandler to a class for more complex computations, better readability, and clearer separation of concerns.
 ```java
-public class MyElementCursorHandler implements CursorHandler<MyElement> {
+// The type passed will be the element to be registered. In this case, it is MyElement. 
+public class MyElementCursorHandler implements CursorHandler<MyElement> { 
     @Override
     public CursorType getCursorType(MyElement myElement, double mouseX, double mouseY) {
+        // This is the cursor type function to be associated with MyElement, invoked when MyElement.isMouseOver returns true
         return CursorType.POINTER;
     }
 }
 ```
-`MinecraftCursorApiImpl`:
 ```java
-public class MinecraftCursorApiImpl implements MinecraftCursorInitializer {
+// Register the CursorHandler
+public class MyMinecraftCursorInitializer implements MinecraftCursorInitializer {
     @Override
-    public void init(CursorTypeFactory cursorTypeFactory, CursorTypeRegistrar cursorTypeRegistrar) {
-        // ...
-
-        cursorTypeRegistrar.register(new MyElementCursorHandler());
+    public void init(CursorTypeRegistrar cursorRegistrar, ElementRegistrar elementRegistrar) {
+        elementRegistrar.register(new MyElementCursorHandler());
     }
 }
 ```
@@ -154,12 +152,14 @@ When the target element is inaccessible, you can simply pass the `Element` gener
 
 > **Note**: Use the intermediary mappings when registering a native Minecraft `Element`.
 
-`MerchantScreenButtonCursorHandler`:
 ```java
+// Pass the Element superclass as placeholder
 public class MerchantScreenButtonCursorHandler implements CursorHandler<Element> {
     @Override
-    public @NotNull TargetElement<Element> getTargetElement() {
-        return TargetElement.fromClassName("net.minecraft.class_492$class_493");
+    public @NotNull TargetElement<Element> getTargetElement() { // Override this method to change the target element
+        // return a TargetElement with the fully qualified class name
+        // Use intermediary mappings for Minecraft elements
+        return TargetElement.fromClassName("net.minecraft.class_492$class_493"); 
     }
 
     @Override
@@ -168,14 +168,48 @@ public class MerchantScreenButtonCursorHandler implements CursorHandler<Element>
     }
 }
 ```
-`MinecraftCursorApiImpl`:
 ```java
-public class MinecraftCursorApiImpl implements MinecraftCursorInitializer {
+// Register the CursorHandler as usual
+public class MyMinecraftCursorInitializer implements MinecraftCursorInitializer {
     @Override
-    public void init(CursorTypeFactory cursorTypeFactory, CursorTypeRegistrar cursorTypeRegistrar) {
-        // ...
-
+    public void init(CursorTypeRegistrar cursorRegistrar, ElementRegistrar elementRegistrar) {
         cursorTypeRegistrar.register(new MerchantScreenButtonCursorHandler());
+    }
+}
+```
+### Registering a `HandledScreen` subclass
+`HandledScreen` elements must be _handled_ differently so that the `HandledScreen` built-in cursor handler does not get overriden.
+
+The `HandledScreen` cursor handler is responsible for: 
+- Changing the cursor type to shift when holding shift above items in the inventory.
+- Changing the cursor type to pointer when hovering over items in the inventory.
+- Changing the cursor type to grabbing when an item is held in the inventory.
+
+You can either replicate this behavior in your `HandledScreen` subclass, or extend the `HandledScreenCursorHandler`, or better yet, implement [`CursorProvider`](https://github.com/fishstiz/minecraft-cursor/wiki/CursorProvider) directly in your element so you do not need to do register it or provide additional logic for the `HandleScreen` superclass. 
+
+The `CursorProvider` approach is more suited if Minecraft Cursor is a required dependency however. While it can be implemented in an optional dependency with some checks, extending `HandledScreenCursorHandler` and registering it in the initializer is the safer way.
+
+> **IMPORTANT**: `HandledScreenCursorHandler` is scheduled for removal. It will be replaced by `api.cursorhandler.AbstractScreenCursorHandler`. The logic will remain.
+
+#### Example extending `HandledScreenCursorHandler`
+```java
+// HandledScreenCursorHandler accepts two parameters:
+// The first parameter is the ScreenHandler of the HandledScreen subclass you wish to be registered.
+// The second parameter is the HandledScreen subclass itself.
+public class MyHandledScreenCursorHandler extends HandledScreenCursorHandler<MyScreenHandler, MyHandledScreen> {
+    @Override
+    public CursorType getCursorType(MyHandledScreen handledScreen, double mouseX, double mouseY) {
+        // There are two approaches:
+
+        // 1. Get the cursor type of the HandledScreen first.
+        CursorType cursorType = super.getCursorType(handledScreen, mouseX, mouseY);
+        // If the cursor type of the handled screen is not default then return the cursor type 
+        if (cursorType != CursorType.DEFAULT) return cursorType;
+        // You can also return later if you need the state of the cursor type from the HandledScreen.
+
+        // 2. Return the cursor type of the HandledScreen last after computing the cursor type
+        // of your HandledScreen and none of your conditions were met. 
+        return super.getCursorType(handledScreen, mouseX, mouseY);
     }
 }
 ```

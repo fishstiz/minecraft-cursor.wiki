@@ -2,9 +2,11 @@
 
 ### [Getting started][getting-started]
 
+### [Create Cursor Types][create-cursor-types]
+
 ### [Initialization][init]  
 ### &ensp;[Setup][setup]  
-### &ensp;[Create Custom Cursor Types][cursor-types]  
+### &ensp;[CursorType Registration][cursor-type-registration]  
 ### &ensp;[Element Registration][element-registration]  
 
 ### [CursorProvider Interface][cursor-provider]  
@@ -15,9 +17,11 @@
 
 [getting-started]: https://github.com/fishstiz/minecraft-cursor/wiki/Getting-Started
 
+[create-cursor-types]: https://github.com/fishstiz/minecraft-cursor/wiki/Create-Cursor-Types
+
 [init]: https://github.com/fishstiz/minecraft-cursor/wiki/Initialization
 [setup]: https://github.com/fishstiz/minecraft-cursor/wiki/Initialization#setup
-[cursor-types]: https://github.com/fishstiz/minecraft-cursor/wiki/Initialization#create-custom-cursor-types
+[cursor-type-registration]: https://github.com/fishstiz/minecraft-cursor/wiki/Initialization#cursortype-registration
 [element-registration]: https://github.com/fishstiz/minecraft-cursor/wiki/Initialization#element-registration
 
 [cursor-provider]: https://github.com/fishstiz/minecraft-cursor/wiki/CursorProvider
