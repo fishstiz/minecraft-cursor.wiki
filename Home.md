@@ -1,3 +1,5 @@
+# REFACTOR IN PROGRESS
+
 Minecraft Cursor is a Minecraft mod that replaces the default cursor with a configurable and adaptive Minecraft-themed cursor. It features adaptive cursors that change dynamically when hovering over elements or in specific contexts.
 
 # How it works
