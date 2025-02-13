@@ -1,7 +1,7 @@
 The <code>CursorController</code> instance allows you to bypass the element-based system and directly control the cursor.
 This is useful for scenarios where the element hierarchy is too complex or unnecessary.
 
-> **Note**: Make sure Minecraft Cursor is loaded either by checking with a condition or by being a required dependency if you need to use the `CursorController` instance outside of the Minecraft Cursor entry point.
+> **Note**: Make sure Minecraft Cursor is loaded or just make it a required dependency if you need to use the `CursorController` instance outside of the Minecraft Cursor entry point.
 
 ## Getting the `CursorController` instance
 ```java

@@ -48,19 +48,13 @@ You should create final static variables or an enum for cursor types so they are
 ```java
 // Create custom cursor types using enum
 public enum CustomCursor implements CursorType {
-    MOVE("move"),
-    RESIZE("resize"),
-    CROSSHAIR("crosshair");
-
-    private final String key;
-
-    CustomCursor(String key) {
-        this.key = key;
-    }
+    MOVE,
+    RESIZE,
+    CROSSHAIR;
 
     @Override
     public String getKey() {
-        return this.key;
+        return this.name().toLowerCase();
     }
 }
 ```

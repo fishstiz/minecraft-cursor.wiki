@@ -54,18 +54,12 @@ public class MyMinecraftCursorInitializer implements MinecraftCursorInitializer 
 
     // Example implementation of CursorType on an enum
     enum CustomCursorEnum implements CursorType {
-        CROSSHAIR("crosshair"),
-        NOT_ALLOWED("not-allowed");
-
-        private final String key;
-
-        CustomCursorEnum(String key) {
-            this.key = key;
-        }
+        CROSSHAIR,
+        NOT_ALLOWED;
 
         @Override
         public String getKey() {
-            return this.key;
+            return this.name().toLowerCase();
         }
     }
 }
@@ -185,18 +179,16 @@ The `HandledScreen` cursor handler is responsible for:
 - Changing the cursor type to pointer when hovering over items in the inventory.
 - Changing the cursor type to grabbing when an item is held in the inventory.
 
-You can either replicate this behavior in your `HandledScreen` subclass, or extend the `HandledScreenCursorHandler`, or better yet, implement [`CursorProvider`](https://github.com/fishstiz/minecraft-cursor/wiki/CursorProvider) directly in your element so you do not need to do register it or provide additional logic for the `HandleScreen` superclass. 
+You can either replicate this behavior in your `HandledScreen` subclass, or extend the `AbstractHandledScreenCursorHandler`, or better yet, implement [`CursorProvider`](https://github.com/fishstiz/minecraft-cursor/wiki/CursorProvider) directly in your element so you do not need to do register it or provide additional logic for the `HandleScreen` superclass. 
 
-The `CursorProvider` approach is more suited if Minecraft Cursor is a required dependency however. While it can be implemented in an optional dependency with some checks, extending `HandledScreenCursorHandler` and registering it in the initializer is the safer way.
+The `CursorProvider` approach is more suited if Minecraft Cursor is a required dependency however. While it can be implemented in an optional dependency with some checks, extending `AbstractHandledScreenCursorHandler` and registering it in the initializer is the safer way.
 
-> **IMPORTANT**: `HandledScreenCursorHandler` is scheduled for removal. It will be replaced by `api.cursorhandler.AbstractScreenCursorHandler`. The logic will remain.
-
-#### Example extending `HandledScreenCursorHandler`
+#### Example extending `AbstractHandledScreenCursorHandler`
 ```java
-// HandledScreenCursorHandler accepts two parameters:
+// AbstractHandledScreenCursorHandler accepts two parameters:
 // The first parameter is the ScreenHandler of the HandledScreen subclass you wish to be registered.
 // The second parameter is the HandledScreen subclass itself.
-public class MyHandledScreenCursorHandler extends HandledScreenCursorHandler<MyScreenHandler, MyHandledScreen> {
+public class MyHandledScreenCursorHandler extends AbstractHandledScreenCursorHandler<MyScreenHandler, MyHandledScreen> {
     @Override
     public CursorType getCursorType(MyHandledScreen handledScreen, double mouseX, double mouseY) {
         // There are two approaches:

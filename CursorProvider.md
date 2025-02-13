@@ -18,7 +18,7 @@ can directly declare which cursor type to be applied when it is being hovered by
         }
     }
     ```
-- **For Optional Dependencies**: You may create a subclass of your element that implements `CursorProvider`. In your element factory method, check if `minecraft-cursor` is loaded before using the subclass. This allows you to safely integrate Minecraft Cursor as an optional dependency.
+- **For Optional Dependencies**: You may create a subclass of your element that implements `CursorProvider`. In your element factory method, check if `minecraft-cursor` is loaded before using the subclass.
   
     `MyButton`:
     ```java
