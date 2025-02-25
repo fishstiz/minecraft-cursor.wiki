@@ -1,8 +1,10 @@
 Add Minecraft Cursor to your project.
 
-Starting from 3.2.0, Minecraft Cursor artifacts will be hosted on GitHub (no authentication required). Check page history for versions below 3.2.0
+Starting from 3.2.0, Minecraft Cursor artifacts will be hosted on GitHub (no authentication required).
 
-## Add to the Repositories
+> **Note**: For versions older than 3.2.0, use the Modrinth Maven and add it to your project using `modImplementation`.
+
+## Add to Repositories
 `build.gradle`:
 ```gradle
 repositories {
@@ -13,6 +15,8 @@ repositories {
 ```
 
 ## Add Minecraft Cursor to your Dependencies
+All available versions of `minecraft-cursor` and `minecraft-cursor-api` can be seen here:
+https://github.com/fishstiz/maven/tree/m2/io/github/fishstiz
 
 `gradle.properties`:
 ```properties
@@ -35,3 +39,19 @@ You should declare Minecraft Cursor as a required dependency if need to use it d
     "minecraft-cursor": "<version>"
 }
 ```
+---
+
+<table border="0">
+    <tbody>
+        <tr>
+            <td>
+                <a style="text-decoration: none" href="https://github.com/fishstiz/minecraft-cursor/wiki/Create-Cursor-Types">
+                    <p>
+                        <strong>Next: Create Cursor Types</strong>
+                        <br>Create your own custom cursor types.
+                    </p>
+                </a>
+            </td>
+        </tr>
+    </tbody>
+</table>

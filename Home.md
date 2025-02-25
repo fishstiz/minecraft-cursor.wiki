@@ -6,13 +6,21 @@ The mod uses an element registration system that maps Minecraft elements (`net.m
 
 It detects elements through the `ParentElement#children()` method on the current screen and recursively traverses nested parent elements—those that are instances of `net.minecraft.gui.ParentElement`—with the same method to locate deeper nested elements. When an element is detected, its `Element#isMouseOver(mouseX, mouseY)` method is invoked. If it returns `true`, the mapped cursor type function for that element is executed to determine the cursor type to apply.
 
-## Developer API
+## Resource Pack Support
 
-The **Minecraft Cursor** mod provides an API for developers to:  
+Create your own theme, customize and animate cursor designs, and configure each setting with resource packs. 
+
+Get started through the Minecraft Cursor Wiki [here](https://github.com/fishstiz/minecraft-cursor/wiki/Resource-Pack) or by navigating the sidebar.
+
+## Java API
+
+**Minecraft Cursor** provides a Java API for developers to:  
 - **Create custom cursor types.**  
 - **Register elements** with custom cursor type functions.  
 - **Use an interface-based approach** as an alternative to element registration, allowing elements to implement a `getCursorType()` method to declare their cursor type without manual registration.  
 - **Directly change the cursor**, bypassing the element-based system, for full control when the element hierarchy is too complex or unnecessary.  
 
-View API JavaDocs: https://minecraft-cursor.bitbucket.io
+Get started through the Minecraft Cursor Wiki [here](https://github.com/fishstiz/minecraft-cursor/wiki/Java-API) or by navigating the sidebar.
+
+JavaDocs: https://minecraft-cursor.bitbucket.io
 

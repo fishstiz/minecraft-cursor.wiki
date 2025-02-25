@@ -1,7 +1,7 @@
 The <code>CursorController</code> instance allows you to bypass the element-based system and directly control the cursor.
-This is useful for scenarios where the element hierarchy is too complex or unnecessary.
 
-> **Note**: Make sure Minecraft Cursor is loaded or just make it a required dependency if you need to use the `CursorController` instance outside of the Minecraft Cursor entry point.
+> **Note**: Make sure Minecraft Cursor is loaded or simply make it a required dependency before using `CursorController`.
+> It will only be instantiated after the Minecraft Cursor entrypoints have been initialized, and will throw an error if accessed too early.
 
 ## Getting the `CursorController` instance
 ```java
@@ -37,6 +37,8 @@ Overrides the current cursor with a specified `CursorType` and priority index. H
 
 ### `void removeOverride(int index)`
 Removes the cursor override at the given index.
+
+> **Note**: Overrides will automatically be removed if they are not loaded or if the cursor type is disabled by the user.
 
 **Example usage of** `overrideCursor` **and** `removeOverride`:
 ```java
@@ -86,3 +88,26 @@ With this, you've effectively overriden most of Minecraft Cursor's cursor type s
 This approach does not override Minecraft Cursor's:
 - Default fallback system.
 - Cursor overrides with a higher index.
+
+## Practical Examples
+Take a look at the Minecraft Cursor source code for an example of using cursor overrides:
+https://github.com/fishstiz/minecraft-cursor/blob/master/src/main/java/io/github/fishstiz/minecraftcursor/gui/widget/CursorOptionsHandler.java
+
+**Explanation**: When the user changes the scale setting of the cursor, the current cursor changes to the cursor being modified. Normally, the cursor changes to `grabbing` when dragging the slider, but the `overrideCursor` method is used to override this and any other cursor behavior.
+
+---
+
+<table border="0">
+    <tbody>
+        <tr>
+            <td>
+                <a style="text-decoration: none" href="https://github.com/fishstiz/minecraft-cursor/wiki/CursorProvider">
+                    <p>
+                        <strong>Previous: CursorProvider Interface</strong>
+                        <br>A more declarative alternative to Element Registration.
+                    </p>
+                </a>
+            </td>
+        </tr>
+    </tbody>
+</table>

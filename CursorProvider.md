@@ -1,5 +1,4 @@
-The <code>CursorProvider</code> interface provides an alternative to the element registration system. Elements that implement `CursorProvider`
-can directly declare which cursor type to be applied when it is being hovered by the mouse using 
+The <code>CursorProvider</code> interface provides a more declarative alternative to the element registration system. Elements that implement `CursorProvider` can directly declare which cursor type to be applied when it is being hovered by the mouse using 
 <code>CursorProvider#getCursorType(mouseX, mouseY)</code>.
 
 > **Note**: The element must be an instance of `net.minecraft.gui.Element`. It must either be the current screen itself or be accessible from the current screen or from its parent element using the `ParentElement#children()` method. 
@@ -77,3 +76,40 @@ public class MyScreen extends Screen implements CursorProvider {
     }
 }
 ```
+
+## Practical Examples
+
+For more examples, you can take a look at the source code of Minecraft Cursor: 
+
+> **Disclaimer**: The actual screens and widgets may not be representative of practical examples, but you can still refer to the `CursorProvider` implementation.
+
+- https://github.com/fishstiz/minecraft-cursor/blob/master/src/main/java/io/github/fishstiz/minecraftcursor/gui/widget/SelectedCursorHotspotWidget.java
+
+- https://github.com/fishstiz/minecraft-cursor/blob/master/src/main/java/io/github/fishstiz/minecraftcursor/gui/widget/SelectedCursorTestWidget.java
+
+- https://github.com/fishstiz/minecraft-cursor/blob/master/src/main/java/io/github/fishstiz/minecraftcursor/gui/screen/MoreOptionsScreen.java
+
+---
+
+<table border="0">
+    <tbody>
+        <tr>
+            <td>
+                <a style="text-decoration: none" href="https://github.com/fishstiz/minecraft-cursor/wiki/Initialization">
+                    <p>
+                        <strong>Previous: Initialization</strong>
+                        <br>Register Cursor Types and Elements.
+                    </p>
+                </a>
+            </td>
+            <td>
+                <a style="text-decoration: none" href="https://github.com/fishstiz/minecraft-cursor/wiki/CursorController">
+                    <p>
+                        <strong>Next: CursorController Instance</strong>
+                        <br>Directly control the current cursor type.
+                    </p>
+                </a>
+            </td>
+        </tr>
+    </tbody>
+</table>

@@ -205,3 +205,32 @@ public class MyHandledScreenCursorHandler extends AbstractHandledScreenCursorHan
     }
 }
 ```
+
+## Practical Examples
+
+For more examples, you can take a look at the source code of Minecraft Cursor: https://github.com/fishstiz/minecraft-cursor/blob/master/src/main/java/io/github/fishstiz/minecraftcursor/impl/MinecraftCursorInitializerImpl.java
+
+---
+
+<table border="0">
+    <tbody>
+        <tr>
+            <td>
+                <a style="text-decoration: none" href="https://github.com/fishstiz/minecraft-cursor/wiki/Create-Cursor-Types">
+                    <p>
+                        <strong>Previous: Create Cursor Types</strong>
+                        <br>Create your own custom cursor types.
+                    </p>
+                </a>
+            </td>
+            <td>
+                <a style="text-decoration: none" href="https://github.com/fishstiz/minecraft-cursor/wiki/CursorProvider">
+                    <p>
+                        <strong>Next: CursorProvider Interface</strong>
+                        <br>A more declarative alternative to Element Registration.
+                    </p>
+                </a>
+            </td>
+        </tr>
+    </tbody>
+</table>
