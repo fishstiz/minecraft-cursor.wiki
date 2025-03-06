@@ -19,12 +19,13 @@
           <li>The default cursor.</li>
           <li>If another cursor is disabled.</li>
         </ul>
+        <p>Replaces <code>GLFW_ARROW_CURSOR</code>.</p>
       </td>
     </tr>
     <tr>
       <td>Pointer</td>
       <td><code>pointer</code></td>
-      <td><img src="https://github.com/user-attachments/assets/83a41d81-5a0b-4399-8d70-61ca421117c0" width="32" alt="pointer" /></td>
+      <td><img src="https://github.com/user-attachments/assets/83a41d81-5a0b-4399-8d70-61ca421117c0" width="32" alt="pointer"/></td>
       <td>
         <span>Hovered over:</span>
         <ul>
@@ -37,6 +38,7 @@
           <li>Available loom patterns.</li>
           <li>Crafter slots.</li>
         </ul>
+        <p>Replaces <code>GLFW_POINTING_HAND_CURSOR</code>.</p>
       </td>
     </tr>
     <tr>
@@ -48,6 +50,7 @@
           <li>Hovered over discoverable <code>TextFieldWidget</code> elements.</li>
           <li>Hovered inside Book and Quill book.</li>
         </ul>
+        <p>Replaces <code>GLFW_IBEAM_CURSOR</code>.</p>
       </td>
     </tr>
     <tr>
@@ -59,6 +62,7 @@
           <li>Grabbing items.</li>
           <li>Dragging the slider in discoverable <code>SliderWidget</code> elements.</li>
         </ul>
+        <p>Replaces <code>GLFW_RESIZE_ALL_CURSOR</code>.</p>
       </td>
     </tr>
     <tr>
@@ -87,6 +91,54 @@
           <li><code>ProgressScreen</code></li>
           <li><code>LevelLoadingScreen</code></li>
         </ul>
+      </td>
+    </tr>
+    <tr>
+      <td>Crosshair</td>
+      <td><code>crosshair</code></td>
+      <td><img src="https://github.com/user-attachments/assets/523bb588-a839-4e82-b09a-6b00d1564362" width="32" alt="crosshair"/></td>
+      <td>
+        <p>Unused and replaces <code>GLFW_CROSSHAIR_CURSOR</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Resize EW</td>
+      <td><code>resize_ew</code></td>
+      <td><img src="https://github.com/user-attachments/assets/c83f1b8c-c50a-46ba-b9ee-5b30aec64dba" width="32" alt="resize_ew"/></td>
+      <td>
+        <p>Unused and replaces <code>GLFW_RESIZE_EW_CURSOR</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Resize NS</td>
+      <td><code>resize_ns</code></td>
+      <td><img src="https://github.com/user-attachments/assets/f02bef60-8cdc-4bc1-b193-84cbd8dd3522" width="32" alt="resize_ns"/></td>
+      <td>
+        <p>Unused and replaces <code>GLFW_RESIZE_NS_CURSOR</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Resize NWSE</td>
+      <td><code>resize_nwse</code></td>
+      <td><img src="https://github.com/user-attachments/assets/8cdad669-3294-496e-8168-680f10052db7" width="32" alt="resize_nwse"/></td>
+      <td>
+        <p>Unused and replaces <code>GLFW_RESIZE_NWSE_CURSOR</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Resize NESW</td>
+      <td><code>resize_nesw</code></td>
+      <td><img src="https://github.com/user-attachments/assets/843b09e1-a4cc-47a9-97ad-b619a252bc4f" width="32" alt="resize_nesw"/></td>
+      <td>
+        <p>Unused and replaces <code>GLFW_RESIZE_NESW_CURSOR</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Not Allowed</td>
+      <td><code>not_allowed</code></td>
+      <td><img src="https://github.com/user-attachments/assets/5c4628ab-67dc-42d2-a25e-ca66014e1a9c" width="32" alt="not_allowed"/></td>
+      <td>
+        <p>Unused and replaces <code>GLFW_NOT_ALLOWED_CURSOR</code>.</p>
       </td>
     </tr>
   </tbody>
