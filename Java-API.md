@@ -9,36 +9,79 @@ Starting from 3.2.0, Minecraft Cursor artifacts will be hosted on GitHub (no aut
 ```gradle
 repositories {
     maven {
-        url = "https://github.com/fishstiz/maven/raw/m2"
+        url = "https://raw.githubusercontent.com/fishstiz/maven/m2"
     }
 }
 ```
 
 ## Add Minecraft Cursor to your Dependencies
-All available versions of `minecraft-cursor` and `minecraft-cursor-api` can be seen here:
+All available versions of `minecraft-cursor-<loader>` and `minecraft-cursor-<loader>-api` can be seen here:
 https://github.com/fishstiz/maven/tree/m2/io/github/fishstiz
 
-`gradle.properties`:
-```properties
-minecraftcursor_version=<version>
-```
+**Artifacts**:
+> Note: The full mod includes the API as a nested JAR (jar-in-jar). 
+
+| Artifact Name                 | Description                           |
+| ----------------------------- | ------------------------------------- |
+| `minecraft-cursor-fabric`     | Full mod compatible with Fabric.      |
+| `minecraft-cursor-fabric-api` | API compatible with Fabric.           |
+| `minecraft-cursor-neoforge`   | Full mod compatible with Neoforge.    |
+| `minecraft-cursor-forge`      | Full mod compatible with Forge.       |
+| `minecraft-cursor-common-api` | API compatible with Forge & Neoforge. |
+
+### Fabric Loom (Fabric):
 `build.gradle`:
 ```gradle
 dependencies {
-    modCompileOnly "io.github.fishstiz:minecraft-cursor-api:${project.minecraftcursor_version}"
-    modRuntimeOnly "io.github.fishstiz:minecraft-cursor:${project.minecraftcursor_version}"
+    modCompileOnly "io.github.fishstiz:minecraft-cursor-fabric-api:<version>"
+    modRuntimeOnly "io.github.fishstiz:minecraft-cursor-fabric:<version>"
+}
+```
+### ModDevGradle (NeoForge)
+`build.gradle`:
+```gradle
+dependencies {
+    compileOnly "io.github.fishstiz:minecraft-cursor-common-api:<version>"
+    runtimeOnly "io.github.fishstiz:minecraft-cursor-neoforge:<version>"
+}
+```
+### ForgeGradle (Forge)
+Make sure to apply the [MixinGradle](https://github.com/SpongePowered/MixinGradle) plugin to make Minecraft Cursor work in dev environment of Forge.
+
+`build.gradle`:
+```gradle
+dependencies {
+    compileOnly fg.deobf("io.github.fishstiz:minecraft-cursor-common-api:<vesion>")
+    runtimeOnly fg.deobf("io.github.fishstiz:minecraft-cursor-forge:<version>")
+}
+```
+#### ModDevGradle Legacy (Forge)
+`build.gradle`:
+```gradle
+dependencies {
+    modCompileOnly "io.github.fishstiz:minecraft-cursor-common-api:<version>"
+    modRuntimeOnly "io.github.fishstiz:minecraft-cursor-forge:<version>"
 }
 ```
 
-## (Optional) Make Minecraft Cursor a Required Dependency
-You should declare Minecraft Cursor as a required dependency if need to use it directly in your mod's code. You do not need to do this if you are only using Minecraft Cursor code within [`MinecraftCursorInitializer`](https://github.com/fishstiz/minecraft-cursor/wiki/Initialization) entrypoint or, outside that, properly check if the Minecraft Cursor mod is loaded before using any of its code.
+## Minecraft Cursor Mod ID
+**Fabric**: `minecraft-cursor`
 
-`fabric.mod.json`:
-```json
-"depends" {
-    "minecraft-cursor": "<version>"
-}
-```
+**Forge** & **NeoForge**: `minecraft_cursor`
+
+> **Why is the Mod ID different?** Minecraft Cursor was initially only in Fabric, which supported dashes in the mod id. Forge & NeoForge does not, so the mod id was changed for both. 
+> 
+> `minecraft-cursor` is still used for most identifiers such as the namespace and file names to avoid breaking changes.  
+
+## Mojang Mappings
+This wiki is written in **yarn mappings**. If you are using Mojang mappings, the most you need to know is this:
+
+| Yarn            | Mojang                    |
+| --------------- | ------------------------- |
+| `Element`       | `GuiEventListener`        |
+| `ParentElement` | `ContainerEventListener`  |
+| `HandledScreen` | `AbstractContainerScreen` |
+
 ---
 
 <table border="0">

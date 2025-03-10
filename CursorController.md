@@ -1,7 +1,8 @@
 The <code>CursorController</code> instance allows you to bypass the element-based system and directly control the cursor.
 
 > **Note**: Make sure Minecraft Cursor is loaded or simply make it a required dependency before using `CursorController`.
-> It will only be instantiated after the Minecraft Cursor entrypoints have been initialized, and will throw an error if accessed too early.
+> 
+> It will also only be instantiated after the Minecraft Cursor entrypoints have been initialized, and will throw an error if accessed too early.
 
 ## Getting the `CursorController` instance
 ```java
@@ -91,7 +92,7 @@ This approach does not override Minecraft Cursor's:
 
 ## Practical Examples
 Take a look at the Minecraft Cursor source code for an example of using cursor overrides:
-https://github.com/fishstiz/minecraft-cursor/blob/master/src/main/java/io/github/fishstiz/minecraftcursor/gui/widget/CursorOptionsHandler.java
+https://github.com/fishstiz/minecraft-cursor/blob/release/1.21.4/common/src/main/java/io/github/fishstiz/minecraftcursor/gui/widget/CursorOptionsHandler.java#L72
 
 **Explanation**: When the user changes the scale setting of the cursor, the current cursor changes to the cursor being modified. Normally, the cursor changes to `grabbing` when dragging the slider, but the `overrideCursor` method is used to override this and any other cursor behavior.
 

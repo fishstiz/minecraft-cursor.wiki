@@ -1,49 +1,25 @@
 The <code>CursorProvider</code> interface provides a more declarative alternative to the element registration system. Elements that implement `CursorProvider` can directly declare which cursor type to be applied when it is being hovered by the mouse using 
 <code>CursorProvider#getCursorType(mouseX, mouseY)</code>.
 
-> **Note**: The element must be an instance of `net.minecraft.gui.Element`. It must either be the current screen itself or be accessible from the current screen or from its parent element using the `ParentElement#children()` method. 
+> **Note**: The element must be an instance of `Element`. It must either be the current screen itself or be accessible from the current screen or from its parent element using the `ParentElement#children()` method. 
 >
-> Any container or nested container must be an instance of `net.minecraft.gui.ParentElement` and accessible via the `ParentElement#children()` method. This accessibility must be maintained through the entire element hierarchy, starting from the current screen down to the deepest nested parent element.  
+> Any container or nested container must be an instance of `ParentElement` and accessible via the `ParentElement#children()` method. This accessibility must be maintained through the entire element hierarchy, starting from the current screen down to the deepest nested parent element.
+>
+> **For Mojang Mappings**: `Element` = `GuiEventListener`, and `ParentElement` = `ContainerEventListener`
 
 ## Implementing `CursorProvider`
-- **For Required Dependencies**: Implement `CursorProvider` directly in your element class.
-    ```java
-    public class MyButton extends ClickableWidget implements CursorProvider {
-        // ... your other methods
+```java
+public class MyButton extends ClickableWidget implements CursorProvider {
+    // ... your other methods
 
-        @Override
-        public CursorType getCursorType(double mouseX, double mouseY) {
-            return CursorType.POINTER;
-        }
+    @Override
+    public CursorType getCursorType(double mouseX, double mouseY) {
+        return CursorType.POINTER;
     }
-    ```
-- **For Optional Dependencies**: You may create a subclass of your element that implements `CursorProvider`. In your element factory method, check if `minecraft-cursor` is loaded before using the subclass.
-  
-    `MyButton`:
-    ```java
-    public class MyButton extends ClickableWidget {
-        // ... your methods
-    }
-    ```
-    `MyButtonCursorProvider`:
-    ```java
-    public class MyButtonCursorProvider extends MyButton implements CursorProvider {
-        @Override 
-        public CursorType getCursorType(double mouseX, double mouseY) {
-            return CursorType.POINTER;
-        }
-    }
-    ```
-    `MyButton` factory method:
-    ```java 
-    public MyButton createButton() {
-        Supplier<MyButton> buttonSupplier = MyButton::new;
-        if (FabricLoader.getInstance().isModLoaded("minecraft-cursor")) {
-            buttonSupplier = MyButtonCursorProvider::new;
-        }
-        return buttonSupplier.get();
-    }
-    ```
+}
+```
+
+**If Minecraft Cursor is an optional dependency**: Make sure that Minecraft Cursor is loaded before directly implementing `CursorProvider`. You can make a wrapper or subclass of your element that implements `CursorProvider`. Then, through a factory method, return either the normal element or the implementation depending if Minecraft Cursor is loaded.
 
 ## Implement `CursorProvider` to your custom `Screen`
 `CursorProvider` can also be implemented in custom screens because `Screen` is an `Element`. The method 
@@ -83,11 +59,11 @@ For more examples, you can take a look at the source code of Minecraft Cursor:
 
 > **Disclaimer**: The actual screens and widgets may not be representative of practical examples, but you can still refer to the `CursorProvider` implementation.
 
-- https://github.com/fishstiz/minecraft-cursor/blob/master/src/main/java/io/github/fishstiz/minecraftcursor/gui/widget/SelectedCursorHotspotWidget.java
+- https://github.com/fishstiz/minecraft-cursor/blob/release/1.21.4/common/src/main/java/io/github/fishstiz/minecraftcursor/gui/widget/SelectedCursorHotspotWidget.java#L120
 
-- https://github.com/fishstiz/minecraft-cursor/blob/master/src/main/java/io/github/fishstiz/minecraftcursor/gui/widget/SelectedCursorTestWidget.java
+- https://github.com/fishstiz/minecraft-cursor/blob/release/1.21.4/common/src/main/java/io/github/fishstiz/minecraftcursor/gui/widget/SelectedCursorTestWidget.java#L57
 
-- https://github.com/fishstiz/minecraft-cursor/blob/master/src/main/java/io/github/fishstiz/minecraftcursor/gui/screen/MoreOptionsScreen.java
+- https://github.com/fishstiz/minecraft-cursor/blob/release/1.21.4/common/src/main/java/io/github/fishstiz/minecraftcursor/gui/screen/MoreOptionsScreen.java#L108
 
 ---
 

@@ -2,9 +2,11 @@ Minecraft Cursor is a Minecraft mod that replaces the default cursor with a conf
 
 ## How it works
 
-The mod uses an element registration system that maps Minecraft elements (`net.minecraft.gui.Element`) to a cursor type function, which determines the cursor type when the mouse hovers over the element.
+> **Note**: For Mojang Mappings: `Element` = `GuiEventListener`, and `ParentElement` = `ContainerEventListener`
 
-It detects elements through the `ParentElement#children()` method on the current screen and recursively traverses nested parent elements—those that are instances of `net.minecraft.gui.ParentElement`—with the same method to locate deeper nested elements. When an element is detected, its `Element#isMouseOver(mouseX, mouseY)` method is invoked. If it returns `true`, the mapped cursor type function for that element is executed to determine the cursor type to apply.
+The mod uses an element registration system that maps Minecraft elements (`Element`) to a cursor type function, which determines the cursor type when the mouse hovers over the element.
+
+It detects elements through the `ParentElement#children()` method on the current screen and recursively traverses nested parent elements—those that are instances of `ParentElement`—with the same method to locate deeper nested elements. When an element is detected, its `Element#isMouseOver(mouseX, mouseY)` method is invoked. If it returns `true`, the mapped cursor type function for that element is executed to determine the cursor type to apply.
 
 ## Resource Pack Support
 

@@ -15,11 +15,26 @@ public class MyMinecraftCursorInitializer implements MinecraftCursorInitializer 
 }
 ```
 
-Add the entrypoint in `fabric.mod.json` with the `minecraft-cursor` key.
+### Register the Entrypoint
+**Fabric**:
+Add the initializer in `fabric.mod.json` with the `minecraft-cursor` key.
 ```json
 "entrypoints": {
   "minecraft-cursor": ["com.example.modid.MyMinecraftCursorInitializer"]
 }
+```
+**Neoforge** & **Forge**: Create a `services` directory under `META-INF`, then create a file named with the fully qualified class name of the initializer:
+```
+resources/
+└── META-INF/
+    └── services/
+        └── io.github.fishstiz.minecraftcursor.api.MinecraftCursorInitializer
+```
+Place the fully qualified class name of your `MinecraftCursorInitializer` implementation inside the file.
+
+`io.github.fishstiz.minecraftcursor.api.MinecraftCursorInitializer`:
+```
+com.example.modid.MyMinecraftCursorInitializer
 ```
 
 ## `CursorType` Registration
@@ -68,9 +83,11 @@ public class MyMinecraftCursorInitializer implements MinecraftCursorInitializer 
 ## `Element` Registration
 Using `ElementRegistrar#register(Element, CursorTypeFunction)`, register elements with a function that determines the cursor type to be applied when the the mouse is on it, meaning `Element#isMouseOver(mouseX, mouseY)` returns `true`.
 
-> **Note**: The element must be an instance of `net.minecraft.gui.Element`. It must either be the current screen itself or be accessible from the current screen or from its parent element using the `ParentElement#children()` method. 
+> **Note**: The element must be an instance of `Element`. It must either be the current screen itself or be accessible from the current screen or from its parent element using the `ParentElement#children()` method. 
 >
-> Any container or nested container must be an instance of `net.minecraft.gui.ParentElement` and accessible via the `ParentElement#children()` method. This accessibility must be maintained through the entire element hierarchy, starting from the current screen down to the deepest nested parent element.  
+> Any container or nested container must be an instance of `ParentElement` and accessible via the `ParentElement#children()` method. This accessibility must be maintained through the entire element hierarchy, starting from the current screen down to the deepest nested parent element.  
+>
+> **For Mojang Mappings**: `Element` = `GuiEventListener`, and `ParentElement` = `ContainerEventListener`
 
 ### Register with a Class Reference
 ```java
@@ -92,12 +109,12 @@ public class MyMinecraftCursorInitializer implements MinecraftCursorInitializer 
 ### Register with a Fully Qualified Class Name (FQCN)
 If you cannot access a class directly, you can register it using its fully qualified class name (FQCN)
 
-> **Note**: Use the intermediary mappings when registering a native Minecraft `Element`.
+> **Note**: Use the intermediary mappings when registering a native Minecraft `Element` in Fabric.
 ```java
 public class MyMinecraftCursorInitializer implements MinecraftCursorInitializer {
     @Override
     public void init(CursorTypeRegistrar cursorRegistrar, ElementRegistrar elementRegistrar) {
-        // Register PressableWidget using its fully qualified class name with the built-in pointer cursor type 
+        // Register PressableWidget using its fully qualified class name in Fabric with the built-in pointer cursor type 
         elementRegistrar.register("net.minecraft.class_4264", (pressableWidget, mouseX, mouseY) -> CursorType.POINTER);
     }
 }
@@ -144,7 +161,7 @@ public class MyMinecraftCursorInitializer implements MinecraftCursorInitializer 
 
 When the target element is inaccessible, you can simply pass the `Element` generic type and override the `CursorHandler#getTargetElement()` method to return the FQCN of the target element.
 
-> **Note**: Use the intermediary mappings when registering a native Minecraft `Element`.
+> **Note**: Use the intermediary mappings when registering a native Minecraft `Element` in Fabric.
 
 ```java
 // Pass the Element superclass as placeholder
@@ -152,7 +169,7 @@ public class MerchantScreenButtonCursorHandler implements CursorHandler<Element>
     @Override
     public @NotNull TargetElement<Element> getTargetElement() { // Override this method to change the target element
         // return a TargetElement with the fully qualified class name
-        // Use intermediary mappings for Minecraft elements
+        // Use intermediary mappings for Minecraft elements when using Fabric
         return TargetElement.fromClassName("net.minecraft.class_492$class_493"); 
     }
 
@@ -171,7 +188,7 @@ public class MyMinecraftCursorInitializer implements MinecraftCursorInitializer 
     }
 }
 ```
-### Registering a `HandledScreen` subclass
+### Registering a `HandledScreen` (`AbstractContainerScreen` in Mojang Mappings) subclass
 `HandledScreen` elements must be _handled_ differently so that the `HandledScreen` built-in cursor handler does not get overriden.
 
 The `HandledScreen` cursor handler is responsible for: 
@@ -180,8 +197,6 @@ The `HandledScreen` cursor handler is responsible for:
 - Changing the cursor type to grabbing when an item is held in the inventory.
 
 You can either replicate this behavior in your `HandledScreen` subclass, or extend the `AbstractHandledScreenCursorHandler`, or better yet, implement [`CursorProvider`](https://github.com/fishstiz/minecraft-cursor/wiki/CursorProvider) directly in your element so you do not need to do register it or provide additional logic for the `HandleScreen` superclass. 
-
-The `CursorProvider` approach is more suited if Minecraft Cursor is a required dependency however. While it can be implemented in an optional dependency with some checks, extending `AbstractHandledScreenCursorHandler` and registering it in the initializer is the safer way.
 
 #### Example extending `AbstractHandledScreenCursorHandler`
 ```java
@@ -208,7 +223,7 @@ public class MyHandledScreenCursorHandler extends AbstractHandledScreenCursorHan
 
 ## Practical Examples
 
-For more examples, you can take a look at the source code of Minecraft Cursor: https://github.com/fishstiz/minecraft-cursor/blob/master/src/main/java/io/github/fishstiz/minecraftcursor/impl/MinecraftCursorInitializerImpl.java
+For more examples, you can take a look at the source code of Minecraft Cursor: https://github.com/fishstiz/minecraft-cursor/blob/release/1.21.4/common/src/main/java/io/github/fishstiz/minecraftcursor/impl/MinecraftCursorInitializerImpl.java#L18
 
 ---
 
