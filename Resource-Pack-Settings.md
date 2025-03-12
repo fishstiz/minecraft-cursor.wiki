@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> ### The Minecraft Cursor Wiki has moved to:<br> https://fishstiz.github.io/minecraft-cursor-wiki/.<br><br> This page will no longer be updated.
+---
+<br>
+
 Custom settings can be defined in <code>assets/minecraft-cursor/atlases/cursors.json</code>.
 
 Refer to the [file structure](https://github.com/fishstiz/minecraft-cursor/wiki/Resource-Pack#the-file-structure) of the resource pack.

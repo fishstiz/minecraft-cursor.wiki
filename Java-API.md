@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> ### The Minecraft Cursor Wiki has moved to:<br> https://fishstiz.github.io/minecraft-cursor-wiki/.<br><br> This page will no longer be updated.
+---
+<br>
+
 Add Minecraft Cursor to your project.
 
 Starting from 3.2.0, Minecraft Cursor artifacts will be hosted on GitHub (no authentication required).

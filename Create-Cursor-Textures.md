@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> ### The Minecraft Cursor Wiki has moved to:<br> https://fishstiz.github.io/minecraft-cursor-wiki/.<br><br> This page will no longer be updated.
+---
+<br>
+
 The size of the texture is _strictly_ **32x32 pixels** and must be in **`.png`** format. 
 
 The file name of the texture must be the [key](https://github.com/fishstiz/minecraft-cursor/wiki/All-Cursors) of the cursor you want to customize.

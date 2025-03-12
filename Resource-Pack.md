@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> ### The Minecraft Cursor Wiki has moved to:<br> https://fishstiz.github.io/minecraft-cursor-wiki/.<br><br> This page will no longer be updated.
+---
+<br>
+
 ## Resource Pack Template
 You can choose to start with this resource pack template which is just the built-in resource pack for Minecraft Cursor:
 

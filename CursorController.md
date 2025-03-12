@@ -1,3 +1,9 @@
+> [!IMPORTANT]
+> ### The Minecraft Cursor Wiki has moved to:<br> https://fishstiz.github.io/minecraft-cursor-wiki/.<br><br> This page will no longer be updated.
+---
+<br>
+
+
 The <code>CursorController</code> instance allows you to bypass the element-based system and directly control the cursor.
 
 > **Note**: Make sure Minecraft Cursor is loaded or simply make it a required dependency before using `CursorController`.

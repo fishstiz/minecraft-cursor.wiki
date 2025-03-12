@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> ### The Minecraft Cursor Wiki has moved to:<br> https://fishstiz.github.io/minecraft-cursor-wiki/.<br><br> This page will no longer be updated.
+---
+<br>
+
 Creating new cursor types is the same as creating a [resource pack](https://github.com/fishstiz/minecraft-cursor/wiki/Resource-Pack), except you can create new keys for your custom cursor types.
 
 Once you have prepared the assets, you can use the `CursorType#of(String)` method to create a `CursorType` object. A `CursorType` object is only a representation of your cursor type used for identification.

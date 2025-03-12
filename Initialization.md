@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> ### The Minecraft Cursor Wiki has moved to:<br> https://fishstiz.github.io/minecraft-cursor-wiki/.<br><br> This page will no longer be updated.
+---
+<br>
+
 Register cursor types and elements using the <code>MinecraftCursorInitializer</code> interface.
 
 > **Note**: Minecraft Cursor **does not** have to be a required dependency for `MinecraftCursorInitializer`. The class will only be loaded when it needs to.

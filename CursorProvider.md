@@ -1,3 +1,9 @@
+> [!IMPORTANT]
+> ### The Minecraft Cursor Wiki has moved to:<br> https://fishstiz.github.io/minecraft-cursor-wiki/.<br><br> This page will no longer be updated.
+---
+<br>
+
+
 The <code>CursorProvider</code> interface provides a more declarative alternative to the element registration system. Elements that implement `CursorProvider` can directly declare which cursor type to be applied when it is being hovered by the mouse using 
 <code>CursorProvider#getCursorType(mouseX, mouseY)</code>.
 
